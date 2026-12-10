@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Khant Min Htin">
     <title>Khant Min Htin — Player Portfolio</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/icon-192.png">
     <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
@@ -50,7 +56,14 @@
           <p class="eyebrow">Ranked portfolio</p>
           <h2>Lane control</h2>
           <p class="lede">Short hero pool. Fast rotations. A win rate that holds when the lobby speeds up.</p>
-          <a class="ghost" href="#heroes">Best heroes</a>
+          <div class="actions">
+            <a class="ghost" href="#heroes">Best heroes</a>
+            <button type="button" class="ghost ghost--small" id="install">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+              Download
+            </button>
+          </div>
+          <p class="install-note" id="install-note">Open Share, then tap Add to Home Screen.</p>
         </div>
 
         <section class="meter" id="stats" aria-label="Season stats">
@@ -98,13 +111,12 @@
               playsinline
               preload="auto"
             ></video>
-            <figcaption>02:06:29</figcaption>
           </figure>
           <ul class="clips__row">
-            <li><button type="button" class="clip is-on" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4" poster="assets/clip-cover.jpg" autoplay muted loop playsinline preload="auto"></video><span class="clip__title">02:06:29</span></button></li>
-            <li><button type="button" class="clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-33.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-33.mp4" autoplay muted loop playsinline preload="auto"></video><span class="clip__title">02:06:33</span></button></li>
-            <li><button type="button" class="clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-38.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-38.mp4" autoplay muted loop playsinline preload="auto"></video><span class="clip__title">02:06:38</span></button></li>
-            <li><button type="button" class="clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-44.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-44.mp4" autoplay muted loop playsinline preload="auto"></video><span class="clip__title">02:06:44</span></button></li>
+            <li><button type="button" class="clip is-on" aria-label="Play clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4" poster="assets/clip-cover.jpg" autoplay muted loop playsinline preload="auto"></video></button></li>
+            <li><button type="button" class="clip" aria-label="Play clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-33.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-33.mp4" autoplay muted loop playsinline preload="auto"></video></button></li>
+            <li><button type="button" class="clip" aria-label="Play clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-38.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-38.mp4" autoplay muted loop playsinline preload="auto"></video></button></li>
+            <li><button type="button" class="clip" aria-label="Play clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-44.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-44.mp4" autoplay muted loop playsinline preload="auto"></video></button></li>
           </ul>
         </section>
 
@@ -137,5 +149,6 @@
       </section>
     </div>
     <script src="js/profile.js"></script>
+    <script src="js/install.js"></script>
   </body>
 </html>

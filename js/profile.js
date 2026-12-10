@@ -79,15 +79,13 @@ function applyProfile(profile) {
       video.setAttribute("muted", "");
       video.setAttribute("playsinline", "");
       if (index === 0) video.poster = "assets/clip-cover.jpg";
-      const title = document.createElement("span");
-      title.className = "clip__title";
-      title.textContent = clip.title;
-      button.append(video, title);
+      button.setAttribute("aria-label", "Play clip");
+      button.append(video);
       item.append(button);
       return item;
     }));
     const active = clips.find((clip) => current && current.endsWith(clip.video_path)) || clips[0];
-    startCover(active.video_path, active.title);
+    startCover(active.video_path);
     playAllClips();
   }
 
@@ -96,11 +94,9 @@ function applyProfile(profile) {
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function startCover(src, title) {
+function startCover(src) {
   const video = document.querySelector(".cover video");
-  const caption = document.querySelector(".cover figcaption");
   if (!video || !src) return;
-  if (caption && title) caption.textContent = title;
   document.querySelectorAll(".clip").forEach((button) => {
     button.classList.toggle("is-on", button.dataset.src === src);
   });
@@ -139,14 +135,11 @@ function playAllClips() {
 document.querySelector(".clips__row")?.addEventListener("click", (event) => {
   const button = event.target.closest(".clip");
   if (!button?.dataset.src) return;
-  startCover(button.dataset.src, button.querySelector(".clip__title")?.textContent || "");
+  startCover(button.dataset.src);
   playAllClips();
 });
 
-startCover(
-  document.querySelector(".cover video")?.getAttribute("src"),
-  document.querySelector(".cover figcaption")?.textContent
-);
+startCover(document.querySelector(".cover video")?.getAttribute("src"));
 playAllClips();
 
 function textNode(root, selector, value) {
