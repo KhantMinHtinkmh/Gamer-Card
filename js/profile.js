@@ -15,7 +15,6 @@ function applyProfile(profile) {
     : [];
   const featured = heroes.find((hero) => hero.slug === profile.featured_hero_slug) || heroes[0];
 
-  text(".brand span", profile.display_name);
   text(".mega", profile.display_name);
   text(".who__name", profile.display_name);
   text(".who__id", profile.player_id ? `ID ${profile.player_id}` : "");

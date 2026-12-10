@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
+    <div class="stage" aria-hidden="true">
+      <div class="stage__orb stage__orb--pink"></div>
+      <div class="stage__orb stage__orb--cyan"></div>
+      <div class="stage__beam"></div>
+      <div class="stage__grid"></div>
+      <div class="stage__sparks"></div>
+    </div>
     <div class="app" id="top">
       <aside class="rail" aria-hidden="true">
         <span class="rail__btn is-on">
@@ -23,20 +30,6 @@
           <svg viewBox="0 0 24 24"><path d="M12 3.5 14.6 9l6 .6-4.5 4 1.4 5.9L12 16.8 6.5 19.5 7.9 13.6 3.4 9.6 9.4 9 12 3.5Z"/></svg>
         </span>
       </aside>
-
-      <header class="top">
-        <a class="brand" href="#top">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 20.2 7 12 21.8 3.8 7 12 2.2Zm0 4.2 3.6 2.2L12 16.2 8.4 8.6 12 6.4Z"/></svg>
-          <span>Khant Min Htin</span>
-        </a>
-        <nav class="links" aria-label="Sections">
-          <a class="is-active" href="#top">Home</a>
-          <a href="#profile">Profile</a>
-          <a href="#clips">Clips</a>
-          <a href="#heroes">Heroes</a>
-          <a href="#stats">Ranks</a>
-        </nav>
-      </header>
 
       <section class="hero">
         <h1 class="mega">Khant Min Htin</h1>
