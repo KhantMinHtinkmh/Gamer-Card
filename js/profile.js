@@ -68,18 +68,28 @@ function applyProfile(profile) {
       button.className = "clip";
       button.dataset.src = clip.video_path;
       if ((current && current.endsWith(clip.video_path)) || (!current && index === 0)) button.classList.add("is-on");
-      const play = document.createElement("span");
-      play.className = "clip__play";
-      play.setAttribute("aria-hidden", "true");
+      const video = document.createElement("video");
+      video.src = clip.video_path;
+      video.autoplay = true;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "auto";
+      video.setAttribute("autoplay", "");
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      if (index === 0) video.poster = "assets/clip-cover.jpg";
       const title = document.createElement("span");
       title.className = "clip__title";
       title.textContent = clip.title;
-      button.append(play, title);
+      button.append(video, title);
       item.append(button);
       return item;
     }));
     const active = clips.find((clip) => current && current.endsWith(clip.video_path)) || clips[0];
     startCover(active.video_path, active.title);
+    playAllClips();
   }
 
   if (profile.display_name) document.title = `${profile.display_name} — Player Portfolio`;
@@ -111,16 +121,34 @@ function startCover(src, title) {
   video.play().catch(() => {});
 }
 
+function playAllClips() {
+  document.querySelectorAll(".clip").forEach((button) => {
+    const video = button.querySelector("video");
+    if (!video) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    if (reduceMotion) {
+      video.pause();
+      return;
+    }
+    video.play().catch(() => {});
+  });
+}
+
 document.querySelector(".clips__row")?.addEventListener("click", (event) => {
   const button = event.target.closest(".clip");
   if (!button?.dataset.src) return;
   startCover(button.dataset.src, button.querySelector(".clip__title")?.textContent || "");
+  playAllClips();
 });
 
 startCover(
   document.querySelector(".cover video")?.getAttribute("src"),
   document.querySelector(".cover figcaption")?.textContent
 );
+playAllClips();
 
 function textNode(root, selector, value) {
   const node = root.querySelector(selector);
