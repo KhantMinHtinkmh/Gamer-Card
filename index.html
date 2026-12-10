@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Khant Min Htin">
+    <title>Khant Min Htin — Player Portfolio</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/assets/icon-192.png">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="stage" aria-hidden="true"></div>
+    <div class="app" id="top">
+      <aside class="rail" aria-hidden="true">
+        <span class="rail__btn is-on">
+          <svg viewBox="0 0 24 24"><path d="M12 3 20 7v6c0 4.5-3.4 7.6-8 9-4.6-1.4-8-4.5-8-9V7l8-4Z"/></svg>
+        </span>
+        <span class="rail__btn">
+          <svg viewBox="0 0 24 24"><path d="M4 10h6V4H4v6Zm10 0h6V4h-6v6ZM4 20h6v-6H4v6Zm10 0h6v-6h-6v6Z"/></svg>
+        </span>
+        <span class="rail__btn">
+          <svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V5m7 14v-7"/></svg>
+        </span>
+        <span class="rail__btn">
+          <svg viewBox="0 0 24 24"><path d="M12 3.5 14.6 9l6 .6-4.5 4 1.4 5.9L12 16.8 6.5 19.5 7.9 13.6 3.4 9.6 9.4 9 12 3.5Z"/></svg>
+        </span>
+      </aside>
+
+      <section class="hero">
+        <h1 class="mega">Khant Min Htin</h1>
+
+        <figure class="feature">
+          <div class="feature__glow feature__glow--pink" aria-hidden="true"></div>
+          <div class="feature__glow feature__glow--cyan" aria-hidden="true"></div>
+          <img src="assets/hero-alucard.png" alt="Alucard, a fighter in gold and silver armor with a greatsword" width="337" height="600">
+          <figcaption><span data-hero-name>Alucard</span> <span data-hero-role>Fighter</span></figcaption>
+        </figure>
+
+        <div class="side side--left" id="profile">
+          <div class="who">
+            <div class="avatar">
+              <span class="avatar__spin" aria-hidden="true"><span class="avatar__ring"></span></span>
+              <img src="assets/avatar-kairo.jpg" alt="Khant Min Htin, wearing a black headset" width="1024" height="1024">
+            </div>
+            <div>
+              <p class="who__name">Khant Min Htin</p>
+              <p class="who__id">ID 00007741</p>
+            </div>
+            <p class="badge">Elite</p>
+          </div>
+          <p class="eyebrow">Ranked portfolio</p>
+          <h2>Lane control</h2>
+          <p class="lede">Short hero pool. Fast rotations. A win rate that holds when the lobby speeds up.</p>
+          <div class="actions">
+            <a class="ghost" href="#heroes">Best heroes</a>
+            <button type="button" class="ghost ghost--small" id="install">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+              Download
+            </button>
+          </div>
+          <p class="install-note" id="install-note">Open Share, then tap Add to Home Screen.</p>
+        </div>
+
+        <section class="meter" id="stats" aria-label="Season stats">
+          <article>
+            <span class="meter__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 20V9m5 11V4m5 16v-7"/></svg>
+            </span>
+            <div>
+              <p>Wins</p>
+              <strong>248</strong>
+              <span>This season</span>
+            </div>
+          </article>
+          <article>
+            <span class="meter__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+            </span>
+            <div>
+              <p>Win rate</p>
+              <strong>67%</strong>
+              <span>Ranked games</span>
+            </div>
+          </article>
+          <article>
+            <span class="meter__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 19 6v6c0 4-3 6.8-7 8-4-1.2-7-4-7-8V6l7-3Z"/></svg>
+            </span>
+            <div>
+              <p>Rank</p>
+              <strong>#18</strong>
+              <span>Season board</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="clips" id="clips" aria-label="Clips">
+          <p class="eyebrow">Clips</p>
+          <figure class="cover">
+            <video
+              poster="assets/clip-cover.jpg"
+              src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+            ></video>
+          </figure>
+          <ul class="clips__row">
+            <li><button type="button" class="clip is-on" aria-label="Play clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4" poster="assets/clip-cover.jpg" autoplay muted loop playsinline preload="auto"></video></button></li>
+            <li><button type="button" class="clip" aria-label="Play clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-33.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-33.mp4" autoplay muted loop playsinline preload="auto"></video></button></li>
+            <li><button type="button" class="clip" aria-label="Play clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-38.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-38.mp4" autoplay muted loop playsinline preload="auto"></video></button></li>
+            <li><button type="button" class="clip" aria-label="Play clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-44.mp4"><video src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-44.mp4" autoplay muted loop playsinline preload="auto"></video></button></li>
+          </ul>
+        </section>
+
+        <div class="side side--right" id="heroes">
+          <p class="eyebrow">Best heroes</p>
+          <ul class="roster">
+            <li>
+              <img src="assets/hero-lyra.jpg" alt="" width="864" height="1152" loading="lazy" decoding="async">
+              <div>
+                <h3>Lyra</h3>
+                <p>Mage</p>
+              </div>
+            </li>
+            <li>
+              <img class="is-cutout" src="assets/hero-alucard.png" alt="" width="337" height="600" loading="lazy" decoding="async">
+              <div>
+                <h3>Alucard</h3>
+                <p>Fighter</p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/hero-orin.jpg" alt="" width="864" height="1152" loading="lazy" decoding="async">
+              <div>
+                <h3>Orin</h3>
+                <p>Marksman</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+    <script src="js/profile.js"></script>
+    <script src="js/install.js"></script>
+  </body>
+</html>
