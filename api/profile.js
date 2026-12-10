@@ -13,6 +13,7 @@ const profileSelect = [
   "win_rate",
   "rank_place",
   "player_heroes(slug,name,role,image_path,sort_order)",
+  "player_clips(slug,title,video_path,sort_order)",
 ].join(",");
 
 export default async function handler(request, response) {
@@ -38,6 +39,7 @@ export default async function handler(request, response) {
     .select(profileSelect)
     .eq("slug", "khant-min-htin")
     .order("sort_order", { foreignTable: "player_heroes", ascending: true })
+    .order("sort_order", { foreignTable: "player_clips", ascending: true })
     .maybeSingle();
 
   if (error) {

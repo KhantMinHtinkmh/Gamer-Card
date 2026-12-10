@@ -55,8 +55,82 @@ function applyProfile(profile) {
     textNode(card, "p", hero.role);
   });
 
+  const clips = Array.isArray(profile.player_clips)
+    ? [...profile.player_clips].sort((a, b) => a.sort_order - b.sort_order)
+    : [];
+  const row = document.querySelector(".clips__row");
+  if (row && clips.length) {
+    row.replaceChildren(...clips.map((clip) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "clip";
+      button.dataset.src = clip.video_path;
+      const play = document.createElement("span");
+      play.className = "clip__play";
+      play.setAttribute("aria-hidden", "true");
+      const title = document.createElement("span");
+      title.className = "clip__title";
+      title.textContent = clip.title;
+      button.append(play, title);
+      item.append(button);
+      return item;
+    }));
+  }
+
   if (profile.display_name) document.title = `${profile.display_name} — Player Portfolio`;
 }
+
+function markMissing(button) {
+  button.querySelector("video")?.remove();
+  button.dataset.state = "missing";
+  const title = button.querySelector(".clip__title");
+  if (title) title.textContent = "Clip is not on the server yet";
+}
+
+async function playClip(button) {
+  const src = button.dataset.src;
+  if (!src || button.dataset.state === "missing") return;
+  const row = button.closest(".clips__row");
+  row.querySelectorAll(".clip").forEach((other) => {
+    if (other === button) return;
+    const otherVideo = other.querySelector("video");
+    if (otherVideo) otherVideo.pause();
+    if (other.dataset.state === "playing") other.dataset.state = "";
+  });
+
+  let video = button.querySelector("video");
+  if (!video) {
+    try {
+      const check = await fetch(src, { method: "HEAD" });
+      if (!check.ok) {
+        markMissing(button);
+        return;
+      }
+    } catch {
+      markMissing(button);
+      return;
+    }
+    video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("playsinline", "");
+    video.addEventListener("error", () => markMissing(button));
+    button.append(video);
+    video.src = src;
+  }
+
+  button.dataset.state = "playing";
+  video.play().catch(() => {});
+}
+
+document.querySelector(".clips__row")?.addEventListener("click", (event) => {
+  if (event.target.closest("video")) return;
+  const button = event.target.closest(".clip");
+  if (!button) return;
+  playClip(button);
+});
 
 function textNode(root, selector, value) {
   const node = root.querySelector(selector);

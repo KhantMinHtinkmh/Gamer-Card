@@ -33,6 +33,7 @@
           <a class="is-active" href="#top">Home</a>
           <a href="#profile">Profile</a>
           <a href="#heroes">Heroes</a>
+          <a href="#clips">Clips</a>
           <a href="#stats">Ranks</a>
         </nav>
       </header>
@@ -102,21 +103,21 @@
           <p class="eyebrow">Best heroes</p>
           <ul class="roster">
             <li>
-              <img src="assets/hero-lyra.jpg" alt="" width="864" height="1152">
+              <img src="assets/hero-lyra.jpg" alt="" width="864" height="1152" loading="lazy" decoding="async">
               <div>
                 <h3>Lyra</h3>
                 <p>Mage</p>
               </div>
             </li>
             <li>
-              <img src="assets/hero-vex.jpg" alt="" width="864" height="1152">
+              <img src="assets/hero-vex.jpg" alt="" width="864" height="1152" loading="lazy" decoding="async">
               <div>
                 <h3>Vex</h3>
                 <p>Assassin</p>
               </div>
             </li>
             <li>
-              <img src="assets/hero-orin.jpg" alt="" width="864" height="1152">
+              <img src="assets/hero-orin.jpg" alt="" width="864" height="1152" loading="lazy" decoding="async">
               <div>
                 <h3>Orin</h3>
                 <p>Marksman</p>
@@ -124,6 +125,16 @@
             </li>
           </ul>
         </div>
+
+        <section class="clips" id="clips" aria-label="Clips">
+          <p class="eyebrow">Clips</p>
+          <ul class="clips__row">
+            <li><button type="button" class="clip" data-src="clips/video_2026-12-11_02-06-29.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:29</span></button></li>
+            <li><button type="button" class="clip" data-src="clips/video_2026-12-11_02-06-33.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:33</span></button></li>
+            <li><button type="button" class="clip" data-src="clips/video_2026-12-11_02-06-38.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:38</span></button></li>
+            <li><button type="button" class="clip" data-src="clips/video_2026-12-11_02-06-44.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:44</span></button></li>
+          </ul>
+        </section>
       </section>
     </div>
     <script src="js/profile.js"></script>
