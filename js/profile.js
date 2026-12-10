@@ -60,12 +60,14 @@ function applyProfile(profile) {
     : [];
   const row = document.querySelector(".clips__row");
   if (row && clips.length) {
-    row.replaceChildren(...clips.map((clip) => {
+    const current = document.querySelector(".cover video")?.currentSrc;
+    row.replaceChildren(...clips.map((clip, index) => {
       const item = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
       button.className = "clip";
       button.dataset.src = clip.video_path;
+      if ((current && current.endsWith(clip.video_path)) || (!current && index === 0)) button.classList.add("is-on");
       const play = document.createElement("span");
       play.className = "clip__play";
       play.setAttribute("aria-hidden", "true");
@@ -76,61 +78,49 @@ function applyProfile(profile) {
       item.append(button);
       return item;
     }));
+    const active = clips.find((clip) => current && current.endsWith(clip.video_path)) || clips[0];
+    startCover(active.video_path, active.title);
   }
 
   if (profile.display_name) document.title = `${profile.display_name} — Player Portfolio`;
 }
 
-function markMissing(button) {
-  button.querySelector("video")?.remove();
-  button.dataset.state = "missing";
-  const title = button.querySelector(".clip__title");
-  if (title) title.textContent = "Clip is not on the server yet";
-}
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-async function playClip(button) {
-  const src = button.dataset.src;
-  if (!src || button.dataset.state === "missing") return;
-  const row = button.closest(".clips__row");
-  row.querySelectorAll(".clip").forEach((other) => {
-    if (other === button) return;
-    const otherVideo = other.querySelector("video");
-    if (otherVideo) otherVideo.pause();
-    if (other.dataset.state === "playing") other.dataset.state = "";
+function startCover(src, title) {
+  const video = document.querySelector(".cover video");
+  const caption = document.querySelector(".cover figcaption");
+  if (!video || !src) return;
+  if (caption && title) caption.textContent = title;
+  document.querySelectorAll(".clip").forEach((button) => {
+    button.classList.toggle("is-on", button.dataset.src === src);
   });
-
-  let video = button.querySelector("video");
-  if (!video) {
-    try {
-      const check = await fetch(src, { method: "HEAD" });
-      if (!check.ok) {
-        markMissing(button);
-        return;
-      }
-    } catch {
-      markMissing(button);
-      return;
-    }
-    video = document.createElement("video");
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = "metadata";
-    video.setAttribute("playsinline", "");
-    video.addEventListener("error", () => markMissing(button));
-    button.append(video);
+  video.muted = true;
+  video.defaultMuted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.setAttribute("playsinline", "");
+  if (!video.currentSrc.endsWith(src) && video.getAttribute("src") !== src) {
     video.src = src;
   }
-
-  button.dataset.state = "playing";
+  if (reduceMotion) {
+    video.removeAttribute("autoplay");
+    video.pause();
+    return;
+  }
   video.play().catch(() => {});
 }
 
 document.querySelector(".clips__row")?.addEventListener("click", (event) => {
-  if (event.target.closest("video")) return;
   const button = event.target.closest(".clip");
-  if (!button) return;
-  playClip(button);
+  if (!button?.dataset.src) return;
+  startCover(button.dataset.src, button.querySelector(".clip__title")?.textContent || "");
 });
+
+startCover(
+  document.querySelector(".cover video")?.getAttribute("src"),
+  document.querySelector(".cover figcaption")?.textContent
+);
 
 function textNode(root, selector, value) {
   const node = root.querySelector(selector);

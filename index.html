@@ -32,8 +32,8 @@
         <nav class="links" aria-label="Sections">
           <a class="is-active" href="#top">Home</a>
           <a href="#profile">Profile</a>
-          <a href="#heroes">Heroes</a>
           <a href="#clips">Clips</a>
+          <a href="#heroes">Heroes</a>
           <a href="#stats">Ranks</a>
         </nav>
       </header>
@@ -99,6 +99,28 @@
           </article>
         </section>
 
+        <section class="clips" id="clips" aria-label="Clips">
+          <p class="eyebrow">Clips</p>
+          <figure class="cover">
+            <video
+              poster="assets/clip-cover.jpg"
+              src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+            ></video>
+            <figcaption>02:06:29</figcaption>
+          </figure>
+          <ul class="clips__row">
+            <li><button type="button" class="clip is-on" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:29</span></button></li>
+            <li><button type="button" class="clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-33.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:33</span></button></li>
+            <li><button type="button" class="clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-38.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:38</span></button></li>
+            <li><button type="button" class="clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-44.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:44</span></button></li>
+          </ul>
+        </section>
+
         <div class="side side--right" id="heroes">
           <p class="eyebrow">Best heroes</p>
           <ul class="roster">
@@ -125,16 +147,6 @@
             </li>
           </ul>
         </div>
-
-        <section class="clips" id="clips" aria-label="Clips">
-          <p class="eyebrow">Clips</p>
-          <ul class="clips__row">
-            <li><button type="button" class="clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:29</span></button></li>
-            <li><button type="button" class="clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-33.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:33</span></button></li>
-            <li><button type="button" class="clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-38.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:38</span></button></li>
-            <li><button type="button" class="clip" data-src="https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-44.mp4"><span class="clip__play" aria-hidden="true"></span><span class="clip__title">02:06:44</span></button></li>
-          </ul>
-        </section>
       </section>
     </div>
     <script src="js/profile.js"></script>
