@@ -130,9 +130,9 @@ button, input { font: inherit; color: inherit; }
 
 .feature {
   position: relative;
-  height: 150vw;
-  max-height: 640px;
-  min-height: 520px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  max-height: 560px;
   margin-top: -8px;
 }
 
@@ -161,9 +161,9 @@ button, input { font: inherit; color: inherit; }
 
 .feature img {
   position: absolute;
-  inset: 0 0 40px;
+  inset: 0 0 36px;
   width: 100%;
-  height: calc(100% - 40px);
+  height: calc(100% - 36px);
   object-fit: contain;
   object-position: center bottom;
   z-index: 1;
