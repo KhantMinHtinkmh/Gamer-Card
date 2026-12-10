@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#07080d">
-    <title>Kairo — Player Portfolio</title>
+    <title>Khant Min Htin — Player Portfolio</title>
     <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
@@ -27,7 +27,7 @@
       <header class="top">
         <a class="brand" href="#top">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 20.2 7 12 21.8 3.8 7 12 2.2Zm0 4.2 3.6 2.2L12 16.2 8.4 8.6 12 6.4Z"/></svg>
-          <span>Kairo</span>
+          <span>Khant Min Htin</span>
         </a>
         <nav class="links" aria-label="Sections">
           <a class="is-active" href="#top">Home</a>
@@ -45,16 +45,23 @@
       </header>
 
       <section class="hero">
-        <h1 class="mega">Kairo</h1>
+        <h1 class="mega">Khant Min Htin</h1>
+
+        <figure class="feature">
+          <div class="feature__glow feature__glow--pink" aria-hidden="true"></div>
+          <div class="feature__glow feature__glow--cyan" aria-hidden="true"></div>
+          <img src="assets/hero-vex.jpg" alt="Vex, an assassin in a dark coat with twin blades" width="864" height="1152">
+          <figcaption><span>Vex</span> Assassin</figcaption>
+        </figure>
 
         <div class="side side--left" id="profile">
           <div class="who">
             <div class="avatar">
               <span class="avatar__spin" aria-hidden="true"><span class="avatar__ring"></span></span>
-              <img src="assets/avatar-kairo.jpg" alt="Kairo, wearing a black headset" width="1024" height="1024">
+              <img src="assets/avatar-kairo.jpg" alt="Khant Min Htin, wearing a black headset" width="1024" height="1024">
             </div>
             <div>
-              <p class="who__name">Kairo</p>
+              <p class="who__name">Khant Min Htin</p>
               <p class="who__id">ID 7741</p>
             </div>
             <p class="badge">Elite</p>
@@ -65,12 +72,38 @@
           <a class="ghost" href="#heroes">Best heroes</a>
         </div>
 
-        <figure class="feature">
-          <div class="feature__glow feature__glow--pink" aria-hidden="true"></div>
-          <div class="feature__glow feature__glow--cyan" aria-hidden="true"></div>
-          <img src="assets/hero-vex.jpg" alt="Vex, an assassin in a dark coat with twin blades" width="864" height="1152">
-          <figcaption><span>Vex</span> Assassin</figcaption>
-        </figure>
+        <section class="meter" id="stats" aria-label="Season stats">
+          <article>
+            <span class="meter__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 20V9m5 11V4m5 16v-7"/></svg>
+            </span>
+            <div>
+              <p>Wins</p>
+              <strong>248</strong>
+              <span>This season</span>
+            </div>
+          </article>
+          <article>
+            <span class="meter__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+            </span>
+            <div>
+              <p>Win rate</p>
+              <strong>67%</strong>
+              <span>Ranked games</span>
+            </div>
+          </article>
+          <article>
+            <span class="meter__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 19 6v6c0 4-3 6.8-7 8-4-1.2-7-4-7-8V6l7-3Z"/></svg>
+            </span>
+            <div>
+              <p>Rank</p>
+              <strong>#18</strong>
+              <span>Season board</span>
+            </div>
+          </article>
+        </section>
 
         <div class="side side--right" id="heroes">
           <p class="eyebrow">Best heroes</p>
@@ -98,39 +131,6 @@
             </li>
           </ul>
         </div>
-      </section>
-
-      <section class="meter" id="stats" aria-label="Season stats">
-        <article>
-          <span class="meter__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M7 20V9m5 11V4m5 16v-7"/></svg>
-          </span>
-          <div>
-            <p>Wins</p>
-            <strong>248</strong>
-            <span>This season</span>
-          </div>
-        </article>
-        <article>
-          <span class="meter__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
-          </span>
-          <div>
-            <p>Win rate</p>
-            <strong>67%</strong>
-            <span>Ranked games</span>
-          </div>
-        </article>
-        <article>
-          <span class="meter__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3 19 6v6c0 4-3 6.8-7 8-4-1.2-7-4-7-8V6l7-3Z"/></svg>
-          </span>
-          <div>
-            <p>Rank</p>
-            <strong>#18</strong>
-            <span>Season board</span>
-          </div>
-        </article>
       </section>
     </div>
   </body>
