@@ -3,156 +3,135 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#07080d">
     <title>Kairo — Player Portfolio</title>
     <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
-    <main class="stage">
-      <div class="device">
-        <div class="phone">
-          <span class="phone__key phone__key--silent" aria-hidden="true"></span>
-          <span class="phone__key phone__key--volume" aria-hidden="true"></span>
-          <span class="phone__key phone__key--power" aria-hidden="true"></span>
-          <div class="screen">
-            <svg class="arena" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#070b14"/>
-                  <stop offset="58%" stop-color="#0b1424"/>
-                  <stop offset="100%" stop-color="#080c14"/>
-                </linearGradient>
-                <radialGradient id="horizon" cx="50%" cy="64%" r="46%">
-                  <stop offset="0%" stop-color="#1a4e8a" stop-opacity="0.42"/>
-                  <stop offset="52%" stop-color="#123058" stop-opacity="0.12"/>
-                  <stop offset="100%" stop-color="#070b14" stop-opacity="0"/>
-                </radialGradient>
-                <radialGradient id="warmth" cx="72%" cy="60%" r="26%">
-                  <stop offset="0%" stop-color="#d7b15e" stop-opacity="0.16"/>
-                  <stop offset="100%" stop-color="#070b14" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <rect width="390" height="844" fill="url(#sky)"/>
-              <rect width="390" height="844" fill="url(#horizon)"/>
-              <rect width="390" height="844" fill="url(#warmth)"/>
+    <div class="app" id="top">
+      <aside class="rail" aria-hidden="true">
+        <span class="rail__btn is-on">
+          <svg viewBox="0 0 24 24"><path d="M12 3 20 7v6c0 4.5-3.4 7.6-8 9-4.6-1.4-8-4.5-8-9V7l8-4Z"/></svg>
+        </span>
+        <span class="rail__btn">
+          <svg viewBox="0 0 24 24"><path d="M4 10h6V4H4v6Zm10 0h6V4h-6v6ZM4 20h6v-6H4v6Zm10 0h6v-6h-6v6Z"/></svg>
+        </span>
+        <span class="rail__btn">
+          <svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V5m7 14v-7"/></svg>
+        </span>
+        <span class="rail__btn">
+          <svg viewBox="0 0 24 24"><path d="M12 3.5 14.6 9l6 .6-4.5 4 1.4 5.9L12 16.8 6.5 19.5 7.9 13.6 3.4 9.6 9.4 9 12 3.5Z"/></svg>
+        </span>
+      </aside>
 
-              <g class="layer layer--far">
-                <polygon points="-20,590 28,500 70,590" fill="#10192a"/>
-                <polygon points="48,600 96,455 142,600" fill="#121c2e"/>
-                <polygon points="128,592 168,478 214,592" fill="#0e1726"/>
-                <polygon points="196,608 246,430 300,608" fill="#152033"/>
-                <polygon points="274,596 322,470 368,596" fill="#10192a"/>
-                <polygon points="346,604 378,520 420,604" fill="#152033"/>
-                <polygon points="86,586 112,530 138,586" fill="#1a2740"/>
-                <polygon points="300,590 326,534 354,590" fill="#1a2740"/>
-              </g>
-
-              <g class="layer layer--mid">
-                <polygon points="8,648 58,548 104,648" fill="#16243a"/>
-                <polygon points="88,656 146,520 198,656" fill="#1b2a44"/>
-                <polygon points="184,650 236,534 292,650" fill="#142033"/>
-                <polygon points="268,660 326,556 386,660" fill="#18263f"/>
-                <polygon points="58,548 104,648 78,648" fill="#10192c"/>
-                <polygon points="146,520 198,656 168,656" fill="#121c30"/>
-                <g fill="none" stroke="rgba(150,190,240,0.16)" stroke-width="1">
-                  <polyline points="8,648 58,548 104,648"/>
-                  <polyline points="88,656 146,520 198,656"/>
-                  <polyline points="184,650 236,534 292,650"/>
-                  <polyline points="268,660 326,556 386,660"/>
-                </g>
-              </g>
-
-              <g class="layer layer--near">
-                <polygon points="-30,700 200,652 420,700" fill="#121b2e"/>
-                <polygon points="-30,700 200,652 200,748" fill="#182438"/>
-                <polygon points="420,700 200,652 200,748" fill="#0e1624"/>
-                <polygon points="-30,700 110,770 200,748" fill="#10182a"/>
-                <polygon points="110,770 200,748 200,830" fill="#1a283e"/>
-                <polygon points="200,748 290,770 200,830" fill="#121c2e"/>
-                <polygon points="290,770 420,700 200,748" fill="#0c1420"/>
-                <polygon points="-30,770 -30,860 200,860 200,830 110,770" fill="#0a1018"/>
-                <polygon points="290,770 200,830 200,860 420,860 420,770" fill="#080d14"/>
-                <g fill="none" stroke="rgba(160,198,245,0.14)" stroke-width="1">
-                  <polyline points="-30,700 200,652 420,700"/>
-                  <polyline points="200,652 200,830"/>
-                  <polyline points="-30,700 110,770 200,748 290,770 420,700"/>
-                </g>
-                <ellipse cx="200" cy="748" rx="132" ry="30" fill="none" stroke="rgba(130,186,255,0.2)" stroke-width="1.25"/>
-                <ellipse cx="200" cy="748" rx="78" ry="17" fill="none" stroke="rgba(226,188,106,0.22)" stroke-width="1.1"/>
-                <polygon points="200,652 420,700 200,748" fill="none" stroke="rgba(226,188,106,0.2)" stroke-width="1"/>
-              </g>
-            </svg>
-
-            <div class="particles" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span>
-              <span></span><span></span>
-            </div>
-            <div class="vignette" aria-hidden="true"></div>
-
-            <section class="hero" aria-label="Player profile">
-              <header class="profile">
-                <div class="avatar">
-                  <span class="avatar__spin" aria-hidden="true">
-                    <span class="avatar__glow"></span>
-                    <span class="avatar__ring"></span>
-                  </span>
-                  <img src="assets/avatar-kairo.jpg" alt="Kairo, wearing a black headset and hoodie" width="1024" height="1024">
-                </div>
-                <h1>Kairo</h1>
-                <div class="subline">
-                  <p class="gid"><span>ID</span> 7741</p>
-                  <p class="rank-badge"><span>Elite</span></p>
-                </div>
-              </header>
-
-              <ul class="stats">
-                <li class="stat">
-                  <strong>248</strong>
-                  <span>Wins</span>
-                </li>
-                <li class="stat">
-                  <strong>67%</strong>
-                  <span>Win Rate</span>
-                </li>
-                <li class="stat">
-                  <strong>#18</strong>
-                  <span>Rank</span>
-                </li>
-              </ul>
-
-              <div class="showcase">
-                <h2>Best Heroes</h2>
-                <ul class="hero-row">
-                  <li class="hero-card hero-card--blue">
-                    <img src="assets/hero-lyra.jpg" alt="Lyra, a mage in a navy and gold coat" width="864" height="1152">
-                    <div class="hero-card__meta">
-                      <h3>Lyra</h3>
-                      <p>Mage</p>
-                    </div>
-                  </li>
-                  <li class="hero-card hero-card--cyan">
-                    <img src="assets/hero-vex.jpg" alt="Vex, an assassin in a dark coat with twin blades" width="864" height="1152">
-                    <div class="hero-card__meta">
-                      <h3>Vex</h3>
-                      <p>Assassin</p>
-                    </div>
-                  </li>
-                  <li class="hero-card hero-card--gold">
-                    <img src="assets/hero-orin.jpg" alt="Orin, a marksman with a geometric bow" width="864" height="1152">
-                    <div class="hero-card__meta">
-                      <h3>Orin</h3>
-                      <p>Marksman</p>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </section>
-            <div class="home-indicator" aria-hidden="true"></div>
-          </div>
+      <header class="top">
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 20.2 7 12 21.8 3.8 7 12 2.2Zm0 4.2 3.6 2.2L12 16.2 8.4 8.6 12 6.4Z"/></svg>
+          <span>Kairo</span>
+        </a>
+        <nav class="links" aria-label="Sections">
+          <a class="is-active" href="#top">Home</a>
+          <a href="#profile">Profile</a>
+          <a href="#heroes">Heroes</a>
+          <a href="#stats">Ranks</a>
+        </nav>
+        <div class="tools">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.25"/><path d="M16 16.5 20 20.5"/></svg>
+            <input type="search" placeholder="Search" readonly tabindex="-1" aria-label="Search">
+          </label>
+          <a class="join" href="#heroes">Follow</a>
         </div>
-      </div>
-    </main>
+      </header>
+
+      <section class="hero">
+        <h1 class="mega">Kairo</h1>
+
+        <div class="side side--left" id="profile">
+          <div class="who">
+            <div class="avatar">
+              <span class="avatar__spin" aria-hidden="true"><span class="avatar__ring"></span></span>
+              <img src="assets/avatar-kairo.jpg" alt="Kairo, wearing a black headset" width="1024" height="1024">
+            </div>
+            <div>
+              <p class="who__name">Kairo</p>
+              <p class="who__id">ID 7741</p>
+            </div>
+            <p class="badge">Elite</p>
+          </div>
+          <p class="eyebrow">Ranked portfolio</p>
+          <h2>Lane control</h2>
+          <p class="lede">Short hero pool. Fast rotations. A win rate that holds when the lobby speeds up.</p>
+          <a class="ghost" href="#heroes">Best heroes</a>
+        </div>
+
+        <figure class="feature">
+          <div class="feature__glow feature__glow--pink" aria-hidden="true"></div>
+          <div class="feature__glow feature__glow--cyan" aria-hidden="true"></div>
+          <img src="assets/hero-vex.jpg" alt="Vex, an assassin in a dark coat with twin blades" width="864" height="1152">
+          <figcaption><span>Vex</span> Assassin</figcaption>
+        </figure>
+
+        <div class="side side--right" id="heroes">
+          <p class="eyebrow">Best heroes</p>
+          <ul class="roster">
+            <li>
+              <img src="assets/hero-lyra.jpg" alt="" width="864" height="1152">
+              <div>
+                <h3>Lyra</h3>
+                <p>Mage</p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/hero-vex.jpg" alt="" width="864" height="1152">
+              <div>
+                <h3>Vex</h3>
+                <p>Assassin</p>
+              </div>
+            </li>
+            <li>
+              <img src="assets/hero-orin.jpg" alt="" width="864" height="1152">
+              <div>
+                <h3>Orin</h3>
+                <p>Marksman</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="meter" id="stats" aria-label="Season stats">
+        <article>
+          <span class="meter__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 20V9m5 11V4m5 16v-7"/></svg>
+          </span>
+          <div>
+            <p>Wins</p>
+            <strong>248</strong>
+            <span>This season</span>
+          </div>
+        </article>
+        <article>
+          <span class="meter__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+          </span>
+          <div>
+            <p>Win rate</p>
+            <strong>67%</strong>
+            <span>Ranked games</span>
+          </div>
+        </article>
+        <article>
+          <span class="meter__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 19 6v6c0 4-3 6.8-7 8-4-1.2-7-4-7-8V6l7-3Z"/></svg>
+          </span>
+          <div>
+            <p>Rank</p>
+            <strong>#18</strong>
+            <span>Season board</span>
+          </div>
+        </article>
+      </section>
+    </div>
   </body>
 </html>
