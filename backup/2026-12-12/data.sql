@@ -62,7 +62,7 @@ values
     1,
     'clip-020629',
     '02:06:29',
-    'https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-29.mp4',
+    'https://wow61ceuhf1p671d.public.blob.vercel-storage.com/clips/video_2026-12-11_02-06-29.mp4',
     1
   ),
   (
@@ -70,7 +70,7 @@ values
     1,
     'clip-020633',
     '02:06:33',
-    'https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-33.mp4',
+    'https://wow61ceuhf1p671d.public.blob.vercel-storage.com/clips/video_2026-12-11_02-06-33.mp4',
     2
   ),
   (
@@ -78,7 +78,7 @@ values
     1,
     'clip-020638',
     '02:06:38',
-    'https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-38.mp4',
+    'https://wow61ceuhf1p671d.public.blob.vercel-storage.com/clips/video_2026-12-11_02-06-38.mp4',
     3
   ),
   (
@@ -86,7 +86,7 @@ values
     1,
     'clip-020644',
     '02:06:44',
-    'https://rqfemxbfverdmvshuxbb.supabase.co/storage/v1/object/public/clips/video_2026-12-11_02-06-44.mp4',
+    'https://wow61ceuhf1p671d.public.blob.vercel-storage.com/clips/video_2026-12-11_02-06-44.mp4',
     4
   );
 
